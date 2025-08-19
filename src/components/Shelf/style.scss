@@ -1,0 +1,141 @@
+.shelf-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 85%;
+  min-height: 600px;
+
+  &-header {
+    width: 100%;
+    margin-bottom: 10px;
+
+    .products-found {
+      float: left;
+      margin: 0;
+      margin-top: 8px;
+    }
+
+    .sort {
+      float: right;
+
+      select {
+        background-color: #fff;
+        outline: none;
+        border: 1px solid #ececec;
+        border-radius: 2px;
+        margin-left: 10px;
+        width: auto;
+        height: 35px;
+        cursor: pointer;
+
+        &:hover {
+          border: 1px solid #5b5a5e;
+        }
+      }
+    }
+  }
+
+  .shelf-item {
+    width: 270px;
+    position: relative;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-bottom: 30px;
+    border: 1px solid transparent;
+    // cursor: pointer;
+
+    .floating-icons{
+      position: absolute;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 260px;
+      background-color: rgba($color: #000000, $alpha: 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s ease;
+      opacity: 0;
+      cursor: pointer;
+      
+      button{
+        background-color: transparent;
+        padding: 5px 8px;
+        border: 0;
+        border-radius: 5px;
+        font-size: 32px;
+        color: var(--bs-white);
+        margin: 0 10px;
+      }
+
+      &:hover{
+        opacity: 1;
+      }
+    }
+
+    &:hover {
+      border: 1px solid #eee;
+    }
+
+    .shelf-stopper {
+      position: absolute;
+      color: #ececec;
+      top: 10px;
+      right: 10px;
+      padding: 5px;
+      font-size: 0.6em;
+      background-color: #1b1a20;
+      cursor: default;
+      z-index: 0;
+    }
+
+    &__thumb {
+      overflow: hidden;
+
+      img {
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+        object-position: top;
+      }
+
+    }
+
+    &__title {
+      position: relative;
+      padding: 0 20px;
+      margin-top: 10px;
+
+      &::before {
+        content: '';
+        width: 20px;
+        height: 2px;
+        background-color: #eabf00;
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        margin-left: -10px;
+      }
+    }
+
+    &__brand, &__weight {
+      margin: 0;
+      font-size: .8rem;
+    }
+
+    &__price {
+      height: 40px;
+
+      .val {
+        b {
+          font-size: 1.5em;
+          margin-left: 5px;
+        }
+      }
+
+      .installment {
+        color: #9c9b9b;
+      }
+    }
+  }
+}
